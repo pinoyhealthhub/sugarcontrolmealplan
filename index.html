@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Plan Para sa Diabetes - Ang Sarap Mabuhay!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-warm-beige { background-color: #F5F5DC; }
+        .bg-olive-green { background-color: #808000; }
+        .text-olive-green { color: #556B2F; }
+        .border-olive-green { border-color: #808000; }
+        .bg-light-tan { background-color: #D2B48C; }
+        .bg-tan-accent { background-color: #C19A6B; }
+        .meal-day-button.active, .meal-week-button.active { background-color: #A0522D; color: white; }
+        .recipe-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .details { display: none; }
+        .recipe-card.open .details { display: block; }
+        .recipe-card.open .summary { display: none; }
+    </style>
+</head>
+<body class="bg-warm-beige text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-olive-green">Ang Sarap Mabuhay!</h1>
+            <p class="text-lg text-gray-600 mt-2">Isang Gabay para sa Malusog na Pagkain ng may Diabetes</p>
+        </header>
+
+        <main id="content-container">
+        </main>
+
+        <div class="text-center mt-8">
+            <p class="text-gray-700">
+                Naghahanap ng mga produktong makakatulong sa pamamanhid at pag-manage ng blood sugar?
+                <a href="https://docs.google.com/document/d/e/2PACX-1vS7_MvXwol013MTMC3qD4RCPzuOhoOadnUhTI4i008vsHhpOkrF8BdqpdXPLBtDH1w6RYWy6HsBYQ9Q/pub" target="_blank" class="text-olive-green font-bold underline hover:text-green-800">Tingnan ang aming kumpletong listahan dito.</a>
+            </p>
+        </div>
+
+        <footer class="text-center mt-12 pt-8 border-t-2 border-tan-accent">
+            <h3 class="font-bold text-lg text-olive-green">MAHALAGANG PAALALA (DISCLAIMER)</h3>
+            <p class="text-sm text-gray-600 max-w-3xl mx-auto mt-2">
+                Ang mga meal plan na ito ay gabay lamang at hindi pamalit sa propesyonal na payong medikal. Mahalagang kumonsulta sa inyong doktor o registered dietitian bago simulan ang anumang bagong diet, lalo na kung kayo ay may umiiral na kondisyon o umiinom ng gamot. Ang tamang serving size ay kritikal at dapat i-ayon sa payo ng inyong healthcare provider.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const appData = {
+            title: "Para sa Diabetes: Kontrolado ang Asukal",
+            description: "Ang meal plan na ito ay nakasentro sa 'Pinggang Pinoy' para makontrol ang blood sugar. Binabawasan natin ang kanin at dinadagdagan ang gulay at fiber, gamit ang mga sangkap tulad ng ampalaya at malunggay na napatunayang nakakatulong sa pagpapababa ng asukal sa dugo.",
+            pinggangPinoy: {
+                labels: ['Gulay (Non-starchy)', 'Protina (Lean)', 'Carbohydrates (Complex)'],
+                data: [50, 25, 25],
+                colors: ['#6B8E23', '#DAA520', '#CD853F']
+            },
+            mealPlan: [
+                [{ day: 'Lunes', breakfast: 'Tortang Talong, ½ cup garlic brown rice', lunch: 'Chicken Tinola w/ papaya & malunggay', dinner: 'Inihaw na Tilapia, steamed okra', snacks: '1 saging na saba / Nilagang mani' }, { day: 'Martes', breakfast: 'Oatmeal w/ ½ sliced banana', lunch: 'Leftover Inihaw na Tilapia, mixed vegetable salad', dinner: 'Ginisang Ampalaya w/ tokwa', snacks: '1 hard-boiled egg / 1 mansanas' }, { day: 'Miyerkules', breakfast: 'Scrambled eggs w/ tomatoes, 1 pandesal', lunch: 'Low-sodium Chicken Adobo, steamed kangkong', dinner: 'Sinigang na Hipon w/ labanos', snacks: '½ cup yogurt / Sliced pipino' }, { day: 'Huwebes', breakfast: 'Brown Rice Champorado (sugar-free)', lunch: 'Leftover Chicken Adobo, cucumber salad', dinner: 'Pritong Galunggong, Ensaladang Talong', snacks: '1 dalandan / Roasted sunflower seeds' }, { day: 'Biyernes', breakfast: 'Taho (minimal syrup)', lunch: 'Ginisang Monggo w/ malunggay', dinner: 'Chicken Inasal (grilled), atchara', snacks: '1 slice papaya / 1 slice keso' }, { day: 'Sabado', breakfast: '1 pandesal w/ peanut butter', lunch: 'Leftover Chicken Inasal, green salad', dinner: 'Pesang Isda w/ pechay', snacks: '½ cup papaya / Nilagang mais' }, { day: 'Linggo', breakfast: 'Veggie omelet, ½ cup kamote', lunch: 'Lumpiang Sariwa (2 pcs)', dinner: 'Lean Pork Nilaga w/ repolyo', snacks: '½ suha / Konting pasas' }],
+                [{ day: 'Lunes', breakfast: 'Oatmeal w/ berries', lunch: 'Leftover Pork Nilaga', dinner: 'Sarciadong Isda', snacks: '1 saging na saba' }, { day: 'Martes', breakfast: 'Scrambled tofu w/ spinach', lunch: 'Laing (light gata), grilled chicken', dinner: 'Beef with Broccoli (low-sodium)', snacks: '1 mansanas' }, { day: 'Miyerkules', breakfast: 'Yogurt w/ chia seeds', lunch: 'Leftover Beef with Broccoli', dinner: 'Sinigang na Baboy (lean pork)', snacks: 'Roasted chickpeas' }, { day: 'Huwebes', breakfast: 'Tortang Talong, ½ cup garlic brown rice', lunch: 'Pinakbet (shrimp & tofu)', dinner: 'Chicken Binakol', snacks: '1 peras' }, { day: 'Biyernes', breakfast: '1 pandesal w/ avocado', lunch: 'Leftover Pinakbet', dinner: 'Inihaw na Liempo (lean cut)', snacks: '1 slice keso' }, { day: 'Sabado', breakfast: 'Brown Rice Arroz Caldo', lunch: 'Ginisang Sayote w/ chicken', dinner: 'Rellenong Bangus (baked)', snacks: '10 baby carrots' }, { day: 'Linggo', breakfast: 'Veggie omelet, ½ cup kamote', lunch: 'Leftover Rellenong Bangus, green salad', dinner: 'Chicken Tinola', snacks: 'Handful of almonds' }],
+                [{ day: 'Lunes', breakfast: 'Tortang Talong, ½ cup garlic brown rice', lunch: 'Chicken Tinola w/ papaya & malunggay', dinner: 'Inihaw na Tilapia, steamed okra', snacks: '1 saging na saba / Nilagang mani' }, { day: 'Martes', breakfast: 'Oatmeal w/ ½ sliced banana', lunch: 'Leftover Inihaw na Tilapia, mixed vegetable salad', dinner: 'Ginisang Ampalaya w/ tokwa', snacks: '1 hard-boiled egg / 1 mansanas' }, { day: 'Miyerkules', breakfast: 'Scrambled eggs w/ tomatoes, 1 pandesal', lunch: 'Low-sodium Chicken Adobo, steamed kangkong', dinner: 'Sinigang na Hipon w/ labanos', snacks: '½ cup yogurt / Sliced pipino' }, { day: 'Huwebes', breakfast: 'Brown Rice Champorado (sugar-free)', lunch: 'Leftover Chicken Adobo, cucumber salad', dinner: 'Pritong Galunggong, Ensaladang Talong', snacks: '1 dalandan / Roasted sunflower seeds' }, { day: 'Biyernes', breakfast: 'Taho (minimal syrup)', lunch: 'Ginisang Monggo w/ malunggay', dinner: 'Chicken Inasal (grilled), atchara', snacks: '1 slice papaya / 1 slice keso' }, { day: 'Sabado', breakfast: '1 pandesal w/ peanut butter', lunch: 'Leftover Chicken Inasal, green salad', dinner: 'Pesang Isda w/ pechay', snacks: '½ cup papaya / Nilagang mais' }, { day: 'Linggo', breakfast: 'Veggie omelet, ½ cup kamote', lunch: 'Lumpiang Sariwa (2 pcs)', dinner: 'Lean Pork Nilaga w/ repolyo', snacks: '½ suha / Konting pasas' }],
+                [{ day: 'Lunes', breakfast: 'Oatmeal w/ berries', lunch: 'Leftover Pork Nilaga', dinner: 'Sarciadong Isda', snacks: '1 saging na saba' }, { day: 'Martes', breakfast: 'Scrambled tofu w/ spinach', lunch: 'Laing (light gata), grilled chicken', dinner: 'Beef with Broccoli (low-sodium)', snacks: '1 mansanas' }, { day: 'Miyerkules', breakfast: 'Yogurt w/ chia seeds', lunch: 'Leftover Beef with Broccoli', dinner: 'Sinigang na Baboy (lean pork)', snacks: 'Roasted chickpeas' }, { day: 'Huwebes', breakfast: 'Tortang Talong, ½ cup garlic brown rice', lunch: 'Pinakbet (shrimp & tofu)', dinner: 'Chicken Binakol', snacks: '1 peras' }, { day: 'Biyernes', breakfast: '1 pandesal w/ avocado', lunch: 'Leftover Pinakbet', dinner: 'Inihaw na Liempo (lean cut)', snacks: '1 slice keso' }, { day: 'Sabado', breakfast: 'Brown Rice Arroz Caldo', lunch: 'Ginisang Sayote w/ chicken', dinner: 'Rellenong Bangus (baked)', snacks: '10 baby carrots' }, { day: 'Linggo', breakfast: 'Veggie omelet, ½ cup kamote', lunch: 'Leftover Rellenong Bangus, green salad', dinner: 'Chicken Tinola', snacks: 'Handful of almonds' }]
+            ],
+            recipes: [
+                { name: 'Ginisang Ampalaya with Tokwa', summary: 'Isang abot-kayang ulam na gumagamit ng ampalaya, na kilala sa kakayahang magpababa ng blood sugar.', details: 'Ingredients: 1 malaking ampalaya, 1 bloke ng tokwa (pinirito), 1 kamatis, 1 sibuyas, 2 butil bawang. Instructions: Igisa ang bawang at sibuyas. Idagdag ang kamatis. Isunod ang piniritong tokwa at ampalaya. Haluin hanggang maluto.' },
+                { name: 'Low-Carb Chicken Adobo', summary: 'Ang paboritong adobo na ginawang mas healthy sa pamamagitan ng pagbawas ng sodium at asukal.', details: 'Ingredients: 500g manok, ¼ cup low-sodium toyo, ½ cup suka, 6 butil bawang, paminta, dahon ng laurel. Instructions: Ibabad ang manok sa toyo, suka, at bawang. Igisa hanggang mag-brown. Ibuhos ang pinagbabaran at pakuluan hanggang lumambot.' },
+            ],
+            healingFoods: [
+                { name: 'Ampalaya', description: 'Kilala sa tradisyonal na medisina at sinusuportahan ng agham para sa "insulin-like" properties nito na tumutulong sa pag-manage ng asukal sa dugo.' },
+                { name: 'Malunggay', description: 'Isang "superfood" na puno ng antioxidants na nakakatulong mapabuti ang insulin sensitivity at pangkalahatang kalusugan.' },
+            ]
+        };
+
+        const contentContainer = document.getElementById('content-container');
+        let chartInstance = null;
+        let currentWeek = 0;
+
+        function renderContent() {
+            const data = appData;
+            currentWeek = 0;
+            contentContainer.innerHTML = `
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-olive-green mb-4">${data.title}</h2>
+                    <p class="mb-6 text-gray-700">${data.description}</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4 text-center">Balanseng Pinggang Pinoy</h3>
+                            <div class="chart-container relative h-64 md:h-80 w-full max-w-sm mx-auto">
+                                <canvas id="pinggangPinoyChart"></canvas>
+                            </div>
+                        </div>
+                        <div id="meal-plan-section">
+                            <h3 class="text-xl font-semibold mb-4 text-center">30-Day Meal Plan Guide</h3>
+                            <div class="flex justify-center gap-2 mb-4">
+                                ${[1, 2, 3, 4].map((week, index) => `<button class="meal-week-button text-sm font-semibold py-2 px-4 rounded-md bg-tan-accent text-white transition hover:opacity-80 ${index === 0 ? 'active' : ''}" data-week="${index}">Week ${week}</button>`).join('')}
+                            </div>
+                             <div class="flex flex-wrap justify-center gap-1 mb-4" id="day-buttons-container">
+                                <!-- Day buttons will be injected here -->
+                            </div>
+                            <div id="meal-display" class="bg-warm-beige p-6 rounded-lg text-base shadow-inner">
+                                <!-- Meal details will be injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 border-b-2 border-light-tan pb-2">Mga Mungkahing Luto (Featured Recipes)</h3>
+                        <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            ${data.recipes.map(recipe => `
+                                <div class="recipe-card bg-warm-beige rounded-lg p-4 shadow">
+                                    <h4 class="font-bold text-lg text-olive-green">${recipe.name}</h4>
+                                    <p class="summary text-gray-600 mt-1">${recipe.summary}</p>
+                                    <div class="details mt-2 text-gray-700">
+                                        <p>${recipe.details}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                     <div>
+                        <h3 class="text-2xl font-semibold mb-4 border-b-2 border-light-tan pb-2">Mga Pagkaing Nakakatulong (Healing Foods)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                             ${data.healingFoods.map(food => `
+                                <div class="bg-white rounded-lg p-4 border border-tan-accent">
+                                    <h4 class="font-bold text-lg text-olive-green">${food.name}</h4>
+                                    <p class="text-gray-600 mt-1">${food.description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            createChart(data.pinggangPinoy);
+            renderDayButtons(data.mealPlan[currentWeek]);
+            updateMealDisplay(0, data.mealPlan[currentWeek]);
+            addEventListeners(data);
+        }
+
+        function createChart(chartData) {
+            const ctx = document.getElementById('pinggangPinoyChart').getContext('2d');
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: chartData.labels,
+                    datasets: [{
+                        data: chartData.data,
+                        backgroundColor: chartData.colors,
+                        borderColor: '#F5F5DC',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 14 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderDayButtons(weekPlan) {
+            const dayButtonsContainer = document.getElementById('day-buttons-container');
+            dayButtonsContainer.innerHTML = weekPlan.map((plan, index) => `<button class="meal-day-button text-xs md:text-sm py-1 px-2 rounded-md bg-tan-accent text-white transition hover:opacity-80 ${index === 0 ? 'active' : ''}" data-day="${index}">${plan.day.substring(0,3)}</button>`).join('');
+        }
+
+        function updateMealDisplay(dayIndex, weekPlan) {
+            const meal = weekPlan[dayIndex];
+            const mealDisplay = document.getElementById('meal-display');
+            mealDisplay.innerHTML = `
+                <h4 class="text-lg font-bold text-olive-green mb-2 text-center">${meal.day}</h4>
+                <p><strong class="text-gray-700">Almusal:</strong> ${meal.breakfast}</p>
+                <p><strong class="text-gray-700">Tanghalian:</strong> ${meal.lunch}</p>
+                <p><strong class="text-gray-700">Hapunan:</strong> ${meal.dinner}</p>
+                <p><strong class="text-gray-700">Meryenda:</strong> ${meal.snacks}</p>
+            `;
+        }
+        
+        function addEventListeners(data) {
+            document.querySelectorAll('.meal-week-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    currentWeek = parseInt(e.target.dataset.week);
+                    document.querySelector('.meal-week-button.active').classList.remove('active');
+                    e.target.classList.add('active');
+                    const weekPlan = data.mealPlan[currentWeek];
+                    renderDayButtons(weekPlan);
+                    updateMealDisplay(0, weekPlan);
+                    addDayButtonListeners(weekPlan);
+                });
+            });
+            
+            addDayButtonListeners(data.mealPlan[currentWeek]);
+
+            document.querySelectorAll('.recipe-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('open');
+                });
+            });
+        }
+        
+        function addDayButtonListeners(weekPlan) {
+            document.querySelectorAll('.meal-day-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const dayIndex = e.target.dataset.day;
+                    document.querySelector('.meal-day-button.active').classList.remove('active');
+                    e.target.classList.add('active');
+                    updateMealDisplay(dayIndex, weekPlan);
+                });
+            });
+        }
+
+        renderContent();
+    </script>
+</body>
+</html>
+
+      
